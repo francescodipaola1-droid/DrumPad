@@ -3,6 +3,7 @@ name: Android CI
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -28,14 +29,19 @@ jobs:
 
       - name: Set up JDK 17
         if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
+      - name: Set up Android SDK (preinstallato sul runner)
         if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
 
       - name: Fetch Black Pearl kit samples
         if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
@@ -48,7 +54,7 @@ jobs:
         if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: "8.5"
+          gradle-version: "8.7"
 
       - name: Build debug APK
         if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
