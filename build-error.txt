@@ -1,0 +1,92 @@
+Errore compilazione DrumPad - run 49036462767
+
+60:C/C++: /home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:386:5: error: 'AAudioStreamBuilder_setUsage' is unavailable: introduced in Android 28
+61-C/C++:     AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_GAME);
+62-C/C++:     ^
+63-C/C++: /usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:991:17: note: 'AAudioStreamBuilder_setUsage' has been explicitly marked unavailable here
+64-C/C++: AAUDIO_API void AAudioStreamBuilder_setUsage(AAudioStreamBuilder* builder,
+65-C/C++:                 ^
+66:C/C++: /home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:387:5: error: 'AAudioStreamBuilder_setContentType' is unavailable: introduced in Android 28
+67-C/C++:     AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
+68-C/C++:     ^
+69-C/C++: /usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:1008:17: note: 'AAudioStreamBuilder_setContentType' has been explicitly marked unavailable here
+70-C/C++: AAUDIO_API void AAudioStreamBuilder_setContentType(AAudioStreamBuilder* builder,
+71-C/C++:                 ^
+72-C/C++: 2 errors generated.
+73-
+74:FAILURE: Build failed with an exception.
+75-
+76:* What went wrong:
+77-Execution failed for task ':app:buildCMakeDebug[arm64-v8a]'.
+78-> com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/DrumPad/DrumPad/app/.cxx/Debug/1ju4y6d2/arm64-v8a'
+79-  [1/2] Building CXX object CMakeFiles/drumpad.dir/native-lib.cpp.o
+80-  FAILED: CMakeFiles/drumpad.dir/native-lib.cpp.o 
+81-  /usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Ddrumpad_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -fno-limit-debug-info  -fPIC -MD -MT CMakeFiles/drumpad.dir/native-lib.cpp.o -MF CMakeFiles/drumpad.dir/native-lib.cpp.o.d -o CMakeFiles/drumpad.dir/native-lib.cpp.o -c /home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp
+82:  /home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:386:5: error: 'AAudioStreamBuilder_setUsage' is unavailable: introduced in Android 28
+83-      AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_GAME);
+84-      ^
+85-  /usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:991:17: note: 'AAudioStreamBuilder_setUsage' has been explicitly marked unavailable here
+86-  AAUDIO_API void AAudioStreamBuilder_setUsage(AAudioStreamBuilder* builder,
+87-                  ^
+88:  /home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:387:5: error: 'AAudioStreamBuilder_setContentType' is unavailable: introduced in Android 28
+89-      AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
+90-      ^
+91-  /usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:1008:17: note: 'AAudioStreamBuilder_setContentType' has been explicitly marked unavailable here
+92-  AAUDIO_API void AAudioStreamBuilder_setContentType(AAudioStreamBuilder* builder,
+93-                  ^
+94-  2 errors generated.
+95-  ninja: build stopped: subcommand failed.
+96-  
+97-  C++ build system [build] failed while executing:
+98-      /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+99-        -C \
+100-        /home/runner/work/DrumPad/DrumPad/app/.cxx/Debug/1ju4y6d2/arm64-v8a \
+101-        drumpad
+102-    from /home/runner/work/DrumPad/DrumPad/app
+103-
+--
+147:/home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:386:5: error: 'AAudioStreamBuilder_setUsage' is unavailable: introduced in Android 28
+148-    AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_GAME);
+149-    ^
+150-/usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:991:17: note: 'AAudioStreamBuilder_setUsage' has been explicitly marked unavailable here
+151-AAUDIO_API void AAudioStreamBuilder_setUsage(AAudioStreamBuilder* builder,
+152-                ^
+153:/home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:387:5: error: 'AAudioStreamBuilder_setContentType' is unavailable: introduced in Android 28
+154-    AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
+155-    ^
+156-/usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:1008:17: note: 'AAudioStreamBuilder_setContentType' has been explicitly marked unavailable here
+157-AAUDIO_API void AAudioStreamBuilder_setContentType(AAudioStreamBuilder* builder,
+158-                ^
+159-2 errors generated.
+160-ninja: build stopped: subcommand failed.
+161-
+162-C++ build system [build] failed while executing:
+163-    /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+164-      -C \
+165-      /home/runner/work/DrumPad/DrumPad/app/.cxx/Debug/1ju4y6d2/arm64-v8a \
+166-      drumpad
+167-  from /home/runner/work/DrumPad/DrumPad/app
+168-	at org.gradle.internal.UncheckedException.throwAsUncheckedException(UncheckedException.java:68)
+--
+294:/home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:386:5: error: 'AAudioStreamBuilder_setUsage' is unavailable: introduced in Android 28
+295-    AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_GAME);
+296-    ^
+297-/usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:991:17: note: 'AAudioStreamBuilder_setUsage' has been explicitly marked unavailable here
+298-AAUDIO_API void AAudioStreamBuilder_setUsage(AAudioStreamBuilder* builder,
+299-                ^
+300:/home/runner/work/DrumPad/DrumPad/app/src/main/cpp/native-lib.cpp:387:5: error: 'AAudioStreamBuilder_setContentType' is unavailable: introduced in Android 28
+301-    AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
+302-    ^
+303-/usr/local/lib/android/sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aaudio/AAudio.h:1008:17: note: 'AAudioStreamBuilder_setContentType' has been explicitly marked unavailable here
+304-AAUDIO_API void AAudioStreamBuilder_setContentType(AAudioStreamBuilder* builder,
+305-                ^
+306-2 errors generated.
+307-ninja: build stopped: subcommand failed.
+308-
+309-C++ build system [build] failed while executing:
+310-    /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja \
+311-      -C \
+312-      /home/runner/work/DrumPad/DrumPad/app/.cxx/Debug/1ju4y6d2/arm64-v8a \
+313-      drumpad
+314-  from /home/runner/work/DrumPad/DrumPad/app
+315-	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.execute(ExecuteProcess.kt:288)
