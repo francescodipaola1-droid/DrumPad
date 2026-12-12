@@ -1,0 +1,63 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Estrai il progetto DrumPad dallo zip
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        run: |
+          if [ -f drumpad-da-caricare.zip ]; then
+            unzip -o drumpad-da-caricare.zip
+          else
+            unzip -o drumpad-project.zip
+            if [ -d drumpad ]; then
+              cp -a drumpad/. .
+              rm -rf drumpad
+            fi
+          fi
+          test -f build.gradle.kts
+          test -f app/build.gradle.kts
+
+      - name: Set up JDK 17
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        uses: android-actions/setup-android@v3
+
+      - name: Fetch Black Pearl kit samples
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          chmod +x tools/fetch_kit.sh
+          ./tools/fetch_kit.sh
+
+      - name: Set up Gradle
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.5"
+
+      - name: Build debug APK
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload APK
+        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: DrumPad-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
