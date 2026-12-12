@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,9 +16,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Estrai il progetto DrumPad dallo zip
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
         run: |
-          if [ -f "drumpad-v2 (1).zip" ]; then
+          if [ -f drumpad-v3.zip ]; then
+            unzip -o drumpad-v3.zip
+          elif [ -f "drumpad-v3 (1).zip" ]; then
+            unzip -o "drumpad-v3 (1).zip"
+          elif [ -f "drumpad-v2 (1).zip" ]; then
             unzip -o "drumpad-v2 (1).zip"
           elif [ -f "drumpad-da-caricare (1).zip" ]; then
             unzip -o "drumpad-da-caricare (1).zip"
@@ -32,14 +39,14 @@ jobs:
           test -f app/build.gradle.kts
 
       - name: Set up JDK 17
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android SDK (preinstallato sul runner)
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
@@ -48,24 +55,43 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
 
       - name: Fetch Black Pearl kit samples
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           chmod +x tools/fetch_kit.sh
           ./tools/fetch_kit.sh
 
       - name: Set up Gradle
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: "8.7"
 
       - name: Build debug APK
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
-        run: gradle assembleDebug --stacktrace
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
+        run: |
+          set +e
+          gradle assembleDebug --stacktrace 2>&1 | tee build.log
+          exit "${PIPESTATUS[0]}"
+
+      - name: Salva errore nel ramo build-log
+        if: failure()
+        run: |
+          {
+            echo "Errore compilazione DrumPad - run $GITHUB_RUN_ID"
+            echo
+            grep -n -E "^e: |error:|FAILURE|What went wrong" -A 15 build.log | head -n 200 || tail -n 200 build.log
+          } > build-error.txt
+          cat build-error.txt >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B build-log
+          git add -f build-error.txt
+          git commit -m "[skip ci] Log errore compilazione DrumPad"
+          git push -f origin build-log
 
       - name: Upload APK
-        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
+        if: hashFiles('drumpad-v3.zip', 'drumpad-v3 (1).zip', 'drumpad-v2 (1).zip') != ''
         uses: actions/upload-artifact@v4
         with:
           name: DrumPad-debug-apk
