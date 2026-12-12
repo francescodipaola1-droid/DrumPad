@@ -13,10 +13,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Estrai il progetto DrumPad dallo zip
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         run: |
-          if [ -f drumpad-da-caricare.zip ]; then
-            unzip -o drumpad-da-caricare.zip
+          if [ -f "drumpad-v2 (1).zip" ]; then
+            unzip -o "drumpad-v2 (1).zip"
+          elif [ -f "drumpad-da-caricare (1).zip" ]; then
+            unzip -o "drumpad-da-caricare (1).zip"
+          elif [ -f drumpad-v2.zip ]; then
+            unzip -o drumpad-v2.zip
           else
             unzip -o drumpad-project.zip
             if [ -d drumpad ]; then
@@ -28,14 +32,14 @@ jobs:
           test -f app/build.gradle.kts
 
       - name: Set up JDK 17
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android SDK (preinstallato sul runner)
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
@@ -44,24 +48,24 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
 
       - name: Fetch Black Pearl kit samples
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           chmod +x tools/fetch_kit.sh
           ./tools/fetch_kit.sh
 
       - name: Set up Gradle
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: "8.7"
 
       - name: Build debug APK
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
-        if: hashFiles('drumpad-da-caricare.zip', 'drumpad-project.zip') != ''
+        if: hashFiles('drumpad-v2 (1).zip', 'drumpad-da-caricare (1).zip', 'drumpad-v2.zip') != ''
         uses: actions/upload-artifact@v4
         with:
           name: DrumPad-debug-apk
