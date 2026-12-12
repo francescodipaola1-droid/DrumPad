@@ -16,25 +16,25 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Estrai il progetto DrumPad dallo zip
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         run: |
-          if [ -f drumpad-v6.zip ]; then
-            unzip -o drumpad-v6.zip
+          if [ -f drumpad-v7.zip ]; then
+            unzip -o drumpad-v7.zip
           else
-            unzip -o "drumpad-v6 (1).zip"
+            unzip -o "drumpad-v7 (1).zip"
           fi
           test -f build.gradle.kts
           test -f app/build.gradle.kts
 
       - name: Set up JDK 17
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android SDK (preinstallato sul runner)
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
           echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
@@ -43,20 +43,20 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
 
       - name: Fetch AVL kit samples (Black Pearl + Red Zeppelin)
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           chmod +x tools/fetch_kit.sh
           ./tools/fetch_kit.sh
 
       - name: Set up Gradle
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: "8.7"
 
       - name: Build debug APK
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         run: |
           set +e
           gradle assembleDebug --stacktrace 2>&1 | tee build.log
@@ -79,7 +79,7 @@ jobs:
           git push -f origin build-log
 
       - name: Upload APK
-        if: hashFiles('drumpad-v6.zip', 'drumpad-v6 (1).zip') != ''
+        if: hashFiles('drumpad-v7.zip', 'drumpad-v7 (1).zip') != ''
         uses: actions/upload-artifact@v4
         with:
           name: DrumPad-debug-apk
